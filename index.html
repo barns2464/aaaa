@@ -1,0 +1,1360 @@
+
+html_code = '''<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفع الصور - قناة مارب</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+  
+  :root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --primary-light: #34d399;
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #334155;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #475569;
+    --error: #ef4444;
+    --success: #22c55e;
+    --warning: #f59e0b;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 480px;
+  }
+  
+  /* ===== WELCOME SCREEN ===== */
+  .welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+  
+  .welcome-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .welcome-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: welcomeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  @keyframes welcomeIn {
+    from { opacity: 0; transform: scale(0.85) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  
+  .welcome-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+  }
+  
+  .welcome-icon svg { width: 36px; height: 36px; }
+  
+  .welcome-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  
+  .welcome-card .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .welcome-instructions {
+    text-align: right;
+    background: var(--bg-input);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  
+  .welcome-instructions h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary-light);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .welcome-instructions h3 svg { width: 18px; height: 18px; }
+  
+  .welcome-instructions ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .welcome-instructions li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.6;
+  }
+  
+  .welcome-instructions li:last-child { border-bottom: none; }
+  
+  .welcome-instructions li .num {
+    width: 22px;
+    height: 22px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .welcome-poet {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+  
+  .welcome-poet svg {
+    width: 28px;
+    height: 28px;
+    color: var(--warning);
+    flex-shrink: 0;
+  }
+  
+  .welcome-poet p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  
+  .welcome-poet p strong {
+    color: var(--warning);
+    font-weight: 700;
+  }
+  
+  .welcome-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+  }
+  
+  .welcome-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.4);
+  }
+  
+  .welcome-btn svg { width: 20px; height: 20px; }
+  
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  
+  .logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+  }
+  
+  .logo svg { width: 40px; height: 40px; }
+  
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  
+  .header p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  
+  /* ===== CARD ===== */
+  .card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  
+  /* ===== RATE LIMIT BANNER ===== */
+  .rate-banner {
+    margin: 16px 20px 0;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 14px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rate-banner.show { display: flex; }
+  
+  .rate-banner svg {
+    width: 20px;
+    height: 20px;
+    color: var(--warning);
+    flex-shrink: 0;
+  }
+  
+  .rate-banner p {
+    font-size: 13px;
+    color: var(--warning);
+    font-weight: 700;
+  }
+  
+  .rate-banner p span {
+    font-family: monospace;
+    font-size: 14px;
+  }
+  
+  /* ===== DROP ZONE ===== */
+  .drop-zone {
+    margin: 20px;
+    border: 2px dashed var(--border);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.05);
+  }
+  
+  .drop-zone input { 
+    position: absolute; 
+    inset: 0; 
+    opacity: 0; 
+    cursor: pointer; 
+    width: 100%; 
+    height: 100%; 
+  }
+  
+  .drop-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--bg-input);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    transition: all 0.3s;
+  }
+  
+  .drop-zone:hover .drop-icon {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  
+  .drop-zone:hover .drop-icon svg {
+    color: var(--primary-light);
+  }
+  
+  .drop-icon svg { 
+    width: 28px; 
+    height: 28px; 
+    color: var(--text-muted); 
+    transition: color 0.3s; 
+  }
+  
+  .drop-zone h3 { 
+    font-size: 16px; 
+    font-weight: 700; 
+    margin-bottom: 6px; 
+  }
+  
+  .drop-zone span { 
+    color: var(--text-muted); 
+    font-size: 12px; 
+  }
+  
+  /* ===== PREVIEW ===== */
+  .preview-area {
+    margin: 20px;
+    display: none;
+  }
+  
+  .preview-area.active { display: block; }
+  
+  .preview-img-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  
+  .preview-img-wrapper img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .remove-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .remove-btn:hover { background: var(--error); }
+  
+  .remove-btn svg { width: 18px; height: 18px; color: white; }
+  
+  .file-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border-radius: 12px;
+  }
+  
+  .file-info svg { 
+    width: 18px; 
+    height: 18px; 
+    color: var(--primary); 
+    flex-shrink: 0; 
+  }
+  
+  .file-info span { 
+    font-size: 13px; 
+    color: var(--text-muted); 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap; 
+  }
+  
+  /* ===== FORM FIELDS ===== */
+  .form-fields {
+    padding: 0 20px 20px;
+  }
+  
+  .field-group {
+    margin-bottom: 16px;
+  }
+  
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  
+  .field-label .required {
+    color: var(--error);
+    font-size: 11px;
+    margin-right: 4px;
+  }
+  
+  .field-label svg { 
+    width: 16px; 
+    height: 16px; 
+    color: var(--primary); 
+  }
+  
+  .field-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text-main);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    transition: all 0.2s;
+    outline: none;
+  }
+  
+  .field-input::placeholder { color: #64748b; }
+  
+  .field-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  }
+  
+  .field-input.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+  
+  textarea.field-input { 
+    resize: none; 
+    min-height: 80px; 
+  }
+  
+  .field-hint {
+    font-size: 11px;
+    color: var(--error);
+    margin-top: 6px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .field-hint.show { display: flex; }
+  
+  .field-hint svg { width: 12px; height: 12px; }
+  
+  /* ===== MESSAGE PREVIEW ===== */
+  .message-preview {
+    margin: 0 20px 20px;
+    background: var(--bg-input);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  
+  .message-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(16, 185, 129, 0.08);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .message-preview-header span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .message-preview-header span svg { width: 14px; height: 14px; }
+  
+  .copy-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  
+  .copy-btn:hover { 
+    background: var(--primary-dark); 
+    transform: translateY(-1px); 
+  }
+  
+  .copy-btn svg { width: 14px; height: 14px; }
+  
+  .message-body {
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  
+  .message-body .label {
+    color: var(--primary-light);
+    font-weight: 700;
+  }
+  
+  .message-body .value { color: var(--text-main); }
+  
+  .message-body .separator {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 12px 0;
+  }
+  
+  /* ===== SEND BUTTON ===== */
+  .send-btn {
+    width: calc(100% - 40px);
+    margin: 0 20px 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+  }
+  
+  .send-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.4);
+  }
+  
+  .send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .send-btn svg { width: 22px; height: 22px; }
+  
+  /* ===== STEPS ===== */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  
+  .step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 8px;
+    text-align: center;
+  }
+  
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  
+  .step-icon svg { width: 22px; height: 22px; }
+  
+  .step:nth-child(1) .step-icon { background: rgba(16, 185, 129, 0.12); }
+  .step:nth-child(1) .step-icon svg { color: var(--primary); }
+  
+  .step:nth-child(2) .step-icon { background: rgba(59, 130, 246, 0.12); }
+  .step:nth-child(2) .step-icon svg { color: #60a5fa; }
+  
+  .step:nth-child(3) .step-icon { background: rgba(139, 92, 246, 0.12); }
+  .step:nth-child(3) .step-icon svg { color: #a78bfa; }
+  
+  .step p { 
+    font-size: 12px; 
+    font-weight: 700; 
+    color: var(--text-muted); 
+  }
+  
+  /* ===== FOOTER ===== */
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  
+  .footer-developer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  
+  .footer-developer svg {
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+  }
+  
+  .footer-developer span {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  
+  .footer-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-input);
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  
+  .footer-contact:hover {
+    border-color: var(--primary);
+    color: var(--primary-light);
+  }
+  
+  .footer-contact svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .footer-copyright {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-width: 300px;
+    justify-content: center;
+  }
+  
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  .toast svg { width: 22px; height: 22px; flex-shrink: 0; }
+  
+  .toast.success { border-color: var(--success); }
+  .toast.error { border-color: var(--error); }
+  .toast.warning { border-color: var(--warning); }
+  .toast.success svg { color: var(--success); }
+  .toast.error svg { color: var(--error); }
+  .toast.warning svg { color: var(--warning); }
+  .toast.loading svg { color: #60a5fa; animation: spin 1s linear infinite; }
+  
+  .toast span { 
+    font-size: 14px; 
+    font-weight: 700; 
+    color: var(--text-main); 
+  }
+  
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 520px) {
+    .container { max-width: 100%; }
+    .header h1 { font-size: 24px; }
+    .steps { gap: 8px; }
+    .step { padding: 12px 4px; }
+    .step-icon { width: 38px; height: 38px; }
+    .step p { font-size: 11px; }
+    .welcome-card { padding: 24px 20px; }
+    .welcome-instructions { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== WELCOME SCREEN ===== -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+    </div>
+    <h2>مرحباً بك 👋</h2>
+    <p class="subtitle">واجهة رفع الصور لقناة مارب</p>
+    
+    <div class="welcome-instructions">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        تعليمات الاستخدام
+      </h3>
+      <ul>
+        <li><span class="num">1</span> ارفع الصورة التي تريد نشرها في القناة</li>
+        <li><span class="num">2</span> أدخل اسمك الكريم ومعلومات الصورة (مطلوب)</li>
+        <li><span class="num">3</span> راجع معاينة الرسالة ثم اضغط إرسال</li>
+        <li><span class="num">4</span> يسمح برفع صورة واحدة فقط كل ساعة</li>
+      </ul>
+    </div>
+    
+    <div class="welcome-poet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+      <p>هذه الواجهة مخصصة لإرسال <strong>تصاميم جديدة</strong> أو <strong>تهنيات الشاعر أبو تركي التنني</strong> للنشر في القناة</p>
+    </div>
+    
+    <button class="welcome-btn" id="welcomeBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+      فهمت، لنبدأ
+    </button>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+    </div>
+    <h1>رفع الصور</h1>
+    <p>ارفع صورتك مع معلوماتها لنشرها في القناة</p>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <!-- Rate Limit Banner -->
+    <div class="rate-banner" id="rateBanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <p>⏳ يمكنك رفع صورة جديدة بعد: <span id="countdown">--:--</span></p>
+    </div>
+
+    <!-- Drop Zone -->
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/*">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <h3>اسحب الصورة هنا أو انقر للاختيار</h3>
+      <span>JPG, PNG, GIF — حتى 10 ميجابايت</span>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview-area" id="previewArea">
+      <div class="preview-img-wrapper">
+        <img id="previewImg" src="" alt="معاينة الصورة">
+        <button class="remove-btn" id="removeBtn" title="إزالة الصورة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="file-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="fileName">صورة مختارة</span>
+      </div>
+    </div>
+
+    <!-- Form Fields -->
+    <div class="form-fields">
+      <div class="field-group">
+        <label class="field-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          اسم العضو
+          <span class="required">*</span>
+        </label>
+        <input type="text" class="field-input" id="memberName" placeholder="أدخل اسمك الكريم...">
+        <div class="field-hint" id="nameHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          هذا الحقل مطلوب
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          معلومات الصورة
+          <span class="required">*</span>
+        </label>
+        <textarea class="field-input" id="imageInfo" placeholder="أدخل وصف أو تفاصيل عن الصورة..." rows="3"></textarea>
+        <div class="field-hint" id="infoHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          هذا الحقل مطلوب
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Preview -->
+    <div class="message-preview" id="messagePreview" style="display:none;">
+      <div class="message-preview-header">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          معاينة الرسالة
+        </span>
+        <button class="copy-btn" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          نسخ
+        </button>
+      </div>
+      <div class="message-body" id="messageBody"></div>
+    </div>
+
+    <!-- Send Button -->
+    <button class="send-btn" id="sendBtn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+      إرسال إلى البوت
+    </button>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <p>ارفع الصورة</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </div>
+      <p>أضف المعلومات</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </div>
+      <p>انشرها</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-developer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+      </svg>
+      <span>تم التطوير بواسطة المهندس أبو وعد هيثم صالح سرحان</span>
+    </div>
+    <a href="https://wa.me/967777680353" target="_blank" class="footer-contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      التواصل مع المطور: 777680353
+    </a>
+    <p class="footer-copyright">جميع الحقوق محفوظة © 2026</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+  <span id="toastText">تم بنجاح</span>
+</div>
+
+<script>
+  // ===== CONFIG =====
+  const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+  const CHAT_ID = 'YOUR_CHANNEL_CHAT_ID_HERE';
+  const RATE_LIMIT_HOURS = 1;
+  // ==================
+
+  // Elements
+  const welcomeOverlay = document.getElementById('welcomeOverlay');
+  const welcomeBtn = document.getElementById('welcomeBtn');
+  const fileInput = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const previewArea = document.getElementById('previewArea');
+  const previewImg = document.getElementById('previewImg');
+  const fileName = document.getElementById('fileName');
+  const removeBtn = document.getElementById('removeBtn');
+  const memberName = document.getElementById('memberName');
+  const imageInfo = document.getElementById('imageInfo');
+  const sendBtn = document.getElementById('sendBtn');
+  const messagePreview = document.getElementById('messagePreview');
+  const messageBody = document.getElementById('messageBody');
+  const copyBtn = document.getElementById('copyBtn');
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  const rateBanner = document.getElementById('rateBanner');
+  const countdownEl = document.getElementById('countdown');
+  const nameHint = document.getElementById('nameHint');
+  const infoHint = document.getElementById('infoHint');
+
+  let selectedFile = null;
+  let countdownInterval = null;
+
+  // ===== WELCOME SCREEN =====
+  welcomeBtn.addEventListener('click', () => {
+    welcomeOverlay.classList.add('hidden');
+    localStorage.setItem('welcomeSeen', 'true');
+  });
+
+  // ===== RATE LIMITING =====
+  function getTimeRemaining() {
+    const lastUpload = localStorage.getItem('lastUploadTime');
+    if (!lastUpload) return 0;
+    
+    const lastTime = parseInt(lastUpload, 10);
+    const now = Date.now();
+    const cooldownMs = RATE_LIMIT_HOURS * 60 * 60 * 1000;
+    const remaining = lastTime + cooldownMs - now;
+    
+    return remaining > 0 ? remaining : 0;
+  }
+
+  function formatTime(ms) {
+    const totalSeconds = Math.ceil(ms / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+  }
+
+  function updateRateBanner() {
+    const remaining = getTimeRemaining();
+    
+    if (remaining > 0) {
+      rateBanner.classList.add('show');
+      dropZone.style.opacity = '0.4';
+      dropZone.style.pointerEvents = 'none';
+      sendBtn.disabled = true;
+      
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownEl.textContent = formatTime(remaining);
+      
+      countdownInterval = setInterval(() => {
+        const rem = getTimeRemaining();
+        if (rem <= 0) {
+          clearInterval(countdownInterval);
+          rateBanner.classList.remove('show');
+          dropZone.style.opacity = '1';
+          dropZone.style.pointerEvents = 'auto';
+          checkFormValidity();
+          showToast('success', '✅ يمكنك الآن رفع صورة جديدة!');
+        } else {
+          countdownEl.textContent = formatTime(rem);
+        }
+      }, 1000);
+      
+      return true;
+    } else {
+      rateBanner.classList.remove('show');
+      dropZone.style.opacity = '1';
+      dropZone.style.pointerEvents = 'auto';
+      return false;
+    }
+  }
+
+  // ===== TOAST =====
+  function showToast(type, text) {
+    toastText.textContent = text;
+    toast.className = 'toast show ' + type;
+    const icon = toast.querySelector('svg');
+    
+    if (type === 'success') {
+      icon.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+    } else if (type === 'error') {
+      icon.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+    } else if (type === 'warning') {
+      icon.innerHTML = '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>';
+    } else {
+      icon.innerHTML = '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>';
+    }
+    
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // ===== VALIDATION =====
+  function validateFields() {
+    let valid = true;
+    
+    if (!memberName.value.trim()) {
+      memberName.classList.add('error');
+      nameHint.classList.add('show');
+      valid = false;
+    } else {
+      memberName.classList.remove('error');
+      nameHint.classList.remove('show');
+    }
+    
+    if (!imageInfo.value.trim()) {
+      imageInfo.classList.add('error');
+      infoHint.classList.add('show');
+      valid = false;
+    } else {
+      imageInfo.classList.remove('error');
+      infoHint.classList.remove('show');
+    }
+    
+    return valid;
+  }
+
+  function checkFormValidity() {
+    const hasFile = selectedFile !== null;
+    const hasName = memberName.value.trim().length > 0;
+    const hasInfo = imageInfo.value.trim().length > 0;
+    const isRateLimited = getTimeRemaining() > 0;
+    
+    sendBtn.disabled = !(hasFile && hasName && hasInfo && !isRateLimited);
+  }
+
+  // ===== MESSAGE PREVIEW =====
+  function updateMessagePreview() {
+    const name = memberName.value.trim();
+    const info = imageInfo.value.trim();
+    
+    if (!selectedFile) {
+      messagePreview.style.display = 'none';
+      return;
+    }
+    
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ar-SA', { year:'numeric', month:'long', day:'numeric' });
+    const timeStr = now.toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+    
+    let html = '';
+    html += '<span class="label">📸 صورة جديدة</span>\n';
+    html += '<hr class="separator">\n';
+    
+    if (name) {
+      html += '<span class="label">👤 اسم العضو:</span>\n';
+      html += '<span class="value">' + escapeHtml(name) + '</span>\n\n';
+    }
+    
+    if (info) {
+      html += '<span class="label">📝 المعلومات:</span>\n';
+      html += '<span class="value">' + escapeHtml(info) + '</span>\n\n';
+    }
+    
+    html += '<span class="label">📅 التاريخ:</span> <span class="value">' + dateStr + '</span>\n';
+    html += '<span class="label">⏰ الوقت:</span> <span class="value">' + timeStr + '</span>';
+    
+    messageBody.innerHTML = html;
+    messagePreview.style.display = 'block';
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // ===== FILE HANDLING =====
+  function handleFile(file) {
+    if (getTimeRemaining() > 0) {
+      showToast('warning', '⏳ لا يمكنك الرفع الآن، انتظر انتهاء المؤقت');
+      return;
+    }
+    
+    if (!file || !file.type.startsWith('image/')) {
+      showToast('error', 'الرجاء اختيار ملف صورة صالح');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('error', 'حجم الصورة يجب أن يكون أقل من 10 ميجابايت');
+      return;
+    }
+    
+    selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      previewImg.src = e.target.result;
+      previewArea.classList.add('active');
+      dropZone.style.display = 'none';
+      fileName.textContent = file.name;
+      checkFormValidity();
+      updateMessagePreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    handleFile(e.dataTransfer.files[0]);
+  });
+
+  removeBtn.addEventListener('click', () => {
+    selectedFile = null;
+    previewArea.classList.remove('active');
+    dropZone.style.display = 'block';
+    fileInput.value = '';
+    messagePreview.style.display = 'none';
+    checkFormValidity();
+  });
+
+  memberName.addEventListener('input', () => {
+    memberName.classList.remove('error');
+    nameHint.classList.remove('show');
+    checkFormValidity();
+    updateMessagePreview();
+  });
+
+  imageInfo.addEventListener('input', () => {
+    imageInfo.classList.remove('error');
+    infoHint.classList.remove('show');
+    checkFormValidity();
+    updateMessagePreview();
+  });
+
+  copyBtn.addEventListener('click', () => {
+    const text = messageBody.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('success', 'تم نسخ الرسالة! يمكنك لصقها في القناة');
+    }).catch(() => {
+      showToast('error', 'فشل النسخ، حاول يدويًا');
+    });
+  });
+
+  // ===== SEND =====
+  sendBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    
+    if (!validateFields()) {
+      showToast('error', 'الرجاء ملء جميع الحقول المطلوبة');
+      return;
+    }
+    
+    if (getTimeRemaining() > 0) {
+      showToast('warning', '⏳ لا يمكنك الرفع الآن، انتظر انتهاء المؤقت');
+      return;
+    }
+    
+    if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || CHAT_ID === 'YOUR_CHANNEL_CHAT_ID_HERE') {
+      showToast('error', 'الرجاء إعداد TOKEN البوت و CHAT_ID في الكود أولاً');
+      return;
+    }
+
+    sendBtn.disabled = true;
+    const originalHTML = sendBtn.innerHTML;
+    sendBtn.innerHTML = `
+      <svg style="width:22px;height:22px;animation:spin 1s linear infinite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      <span>جاري الإرسال...</span>
+    `;
+    showToast('loading', 'جاري إرسال الصورة إلى تلجرام...');
+
+    const formData = new FormData();
+    formData.append('chat_id', CHAT_ID);
+    formData.append('photo', selectedFile);
+    
+    const name = memberName.value.trim();
+    const info = imageInfo.value.trim();
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ar-SA', { year:'numeric', month:'long', day:'numeric' });
+    const timeStr = now.toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+    
+    let caption = '📸 صورة جديدة\n━━━━━━━━━━━━━━';
+    caption += '\n👤 اسم العضو: ' + name;
+    caption += '\n📝 المعلومات: ' + info;
+    caption += '\n📅 التاريخ: ' + dateStr;
+    caption += '\n⏰ الوقت: ' + timeStr;
+    
+    formData.append('caption', caption);
+
+    try {
+      const response = await fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendPhoto', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      
+      if (data.ok) {
+        localStorage.setItem('lastUploadTime', Date.now().toString());
+        showToast('success', '✅ تم الإرسال بنجاح! تحقق من القناة');
+        removeBtn.click();
+        memberName.value = '';
+        imageInfo.value = '';
+        updateRateBanner();
+      } else {
+        showToast('error', '❌ فشل الإرسال: ' + data.description);
+      }
+    } catch (err) {
+      showToast('error', '❌ خطأ في الاتصال، تحقق من الإنترنت');
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = originalHTML;
+    }
+  });
+
+  // ===== INIT =====
+  updateRateBanner();
+  
+  // Check rate limit periodically
+  setInterval(() => {
+    const remaining = getTimeRemaining();
+    if (remaining <= 0 && rateBanner.classList.contains('show')) {
+      updateRateBanner();
+    }
+  }, 30000);
+</script>
+
+</body>
+</html>'''
